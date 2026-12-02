@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad al-Xorazmiy maktabi kutubxonasi</title>
+  <meta name="description" content="Muhammad al-Xorazmiy maktabi kutubxonasi — aqlli katalog, kitob joylashuvi, bron tizimi va kitobxonlar ligasi" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0b0f19',
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons, Vanilla Tilt & QR Code CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .glass-card-hover:hover {
+      border-color: rgba(251, 191, 36, 0.38);
+      box-shadow: 0 20px 45px -12px rgba(16, 185, 129, 0.18), 0 0 24px rgba(251, 191, 36, 0.12);
+    }
+
+    .glass-nav {
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fde68a 0%, #fbbf24 35%, #34d399 75%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes float3d {
+      0%, 100% {
+        transform: translateY(0px) rotateX(6deg) rotateY(-8deg);
+      }
+      50% {
+        transform: translateY(-14px) rotateX(-4deg) rotateY(8deg);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.85;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes orbitFloat {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+      }
+      50% {
+        transform: translateY(-9px) translateX(5px);
+      }
+    }
+
+    .hero-book-3d {
+      animation: float3d 6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    .glow-orb {
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    .orbit-chip {
+      animation: orbitFloat 4.5s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .book-3d-cover {
+      position: relative;
+      transform-style: preserve-3d;
+      box-shadow:
+        inset 10px 0 18px rgba(0, 0, 0, 0.45),
+        inset -2px 0 6px rgba(255, 255, 255, 0.18),
+        0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .book-3d-cover::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.22) 0%, rgba(0,0,0,0.35) 55%, rgba(255,255,255,0.08) 100%);
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Oltin, Kumush va Bronza Karta Uslublari */
+    .tier-gold {
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.24) 0%, rgba(15, 23, 42, 0.9) 55%, rgba(217, 119, 6, 0.22) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.22), inset 0 0 24px rgba(251, 191, 36, 0.09);
+    }
+
+    .tier-silver {
+      background: linear-gradient(155deg, rgba(226, 232, 240, 0.22) 0%, rgba(15, 23, 42, 0.9) 55%, rgba(148, 163, 184, 0.2) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.58);
+      box-shadow: 0 0 30px rgba(203, 213, 225, 0.18), inset 0 0 22px rgba(226, 232, 240, 0.08);
+    }
+
+    .tier-bronze {
+      background: linear-gradient(155deg, rgba(217, 119, 6, 0.24) 0%, rgba(15, 23, 42, 0.9) 55%, rgba(120, 53, 15, 0.28) 100%);
+      border: 1px solid rgba(217, 119, 6, 0.58);
+      box-shadow: 0 0 30px rgba(180, 83, 9, 0.2), inset 0 0 22px rgba(217, 119, 6, 0.08);
+    }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: scale(0.95) translateY(12px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    .badge-available {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+    }
+
+    .badge-empty {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.2);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(251, 191, 36, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0f19] text-slate-100 selection:bg-amber-400/30 selection:text-amber-200 relative">
+
+  <!-- Ambient Background -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern opacity-80"></div>
+    <div class="glow-orb absolute -top-40 -left-32 w-[520px] h-[520px] rounded-full bg-emerald-500/15 blur-[130px]"></div>
+    <div class="glow-orb absolute top-1/3 -right-40 w-[480px] h-[480px] rounded-full bg-amber-500/12 blur-[140px]" style="animation-delay: 1.8s;"></div>
+    <div class="glow-orb absolute bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-cyan-500/10 blur-[130px]" style="animation-delay: 3.1s;"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Navbar -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <a href="#hero" class="flex items-center gap-3 group min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400/20 to-emerald-500/20 border border-amber-400/35 flex items-center justify-center shadow-lg shadow-emerald-500/10 group-hover:scale-105 transition-transform shrink-0">
+            <i data-lucide="book-open-check" class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400"></i>
+          </div>
+          <div class="min-w-0">
+            <span class="font-display font-bold text-sm sm:text-base lg:text-lg tracking-tight text-white block truncate">
+              Muhammad al-Xorazmiy
+            </span>
+            <span class="text-[11px] sm:text-xs text-emerald-400 font-medium tracking-wide block truncate">
+              maktabi kutubxonasi
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-300">
+          <a href="#katalog" class="px-3.5 py-2 rounded-lg hover:text-amber-300 hover:bg-white/5 transition-colors">Katalog</a>
+          <a href="#liga" class="px-3.5 py-2 rounded-lg hover:text-amber-300 hover:bg-white/5 transition-colors">Kitobxonlar Ligasi</a>
+          <a href="#kayfiyat" class="px-3.5 py-2 rounded-lg hover:text-amber-300 hover:bg-white/5 transition-colors">Kayfiyat testi</a>
+          <a href="#bookcrossing" class="px-3.5 py-2 rounded-lg hover:text-amber-300 hover:bg-white/5 transition-colors">Kitob almashish</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openMyBookingsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 sm:py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold text-xs sm:text-sm transition-all">
+            <i data-lucide="bookmark-check" class="w-4 h-4 text-emerald-400"></i>
+            <span class="hidden sm:inline">Bronlarim</span>
+            <span id="activeBookingCountBadge" class="px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px]">0</span>
+          </button>
+
+          <button id="openAdminBtn" onclick="openAdminEntry()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-emerald-500/20 hover:from-amber-500/30 hover:to-emerald-500/30 border border-amber-400/40 text-amber-200 font-semibold text-xs sm:text-sm shadow-lg shadow-amber-500/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
+            <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+            <span>Admin Panel</span>
+          </button>
+
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10 transition-colors" aria-label="Menyu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10">
+        <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+          <a href="#katalog" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl bg-white/5 text-slate-200 hover:text-amber-300 flex items-center gap-2">
+            <i data-lucide="library" class="w-4 h-4 text-emerald-400"></i> Katalog
+          </a>
+          <a href="#liga" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl bg-white/5 text-slate-200 hover:text-amber-300 flex items-center gap-2">
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i> Kitobxonlar Ligasi
+          </a>
+          <a href="#kayfiyat" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl bg-white/5 text-slate-200 hover:text-amber-300 flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i> Kayfiyat testi
+          </a>
+          <a href="#bookcrossing" onclick="toggleMobileMenu(false)" class="px-3.5 py-2.5 rounded-xl bg-white/5 text-slate-200 hover:text-amber-300 flex items-center gap-2">
+            <i data-lucide="repeat" class="w-4 h-4 text-emerald-400"></i> Almashish
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>Raqamli bilim maskani • Javon manzili bilan</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-white">
+              <span class="gradient-text">Muhammad al-Xorazmiy</span><br />
+              maktabi kutubxonasi
+            </h1>
+
+            <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Kerakli kitobni toping, uning kutubxonadagi aniq javonini ko‘ring, bir zumda band qiling va o‘qilgan kitoblar evaziga Kitobxonlar Ligasida reytingni zabt eting!
+            </p>
+
+            <div class="relative max-w-xl">
+              <div class="glass-card rounded-2xl p-1.5 flex items-center gap-2 border border-white/15 focus-within:border-amber-400/60 focus-within:shadow-[0_0_25px_rgba(251,191,36,0.18)] transition-all">
+                <div class="pl-3.5 text-slate-400">
+                  <i data-lucide="search" class="w-5 h-5 text-amber-400"></i>
+                </div>
+                <input
+                  id="heroSearchInput"
+                  type="text"
+                  placeholder="Kitob nomi, muallif yoki javon bo'yicha izlang..."
+                  class="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base py-2.5 px-2 focus:outline-none"
+                />
+                <a href="#katalog" onclick="focusCatalogFromHero()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shrink-0 shadow-lg shadow-emerald-500/20">
+                  Izlash
+                </a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2 max-w-xl">
+              <div class="glass-card rounded-2xl p-3.5 sm:p-4 border-white/10">
+                <div class="flex items-center gap-2 text-amber-400 mb-1">
+                  <i data-lucide="library" class="w-4 h-4"></i>
+                  <span class="text-[11px] sm:text-xs font-medium text-slate-400">Jami nusxalar</span>
+                </div>
+                <p id="statTotalBooks" class="font-display text-2xl sm:text-3xl font-bold text-white">0</p>
+              </div>
+
+              <div class="glass-card rounded-2xl p-3.5 sm:p-4 border-white/10">
+                <div class="flex items-center gap-2 text-emerald-400 mb-1">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span class="text-[11px] sm:text-xs font-medium text-slate-400">Mavjud nusxa</span>
+                </div>
+                <p id="statAvailableBooks" class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">0</p>
+              </div>
+
+              <div class="glass-card rounded-2xl p-3.5 sm:p-4 border-white/10">
+                <div class="flex items-center gap-2 text-cyan-400 mb-1">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                  <span class="text-[11px] sm:text-xs font-medium text-slate-400">Faol kitobxon</span>
+                </div>
+                <p id="statActiveReaders" class="font-display text-2xl sm:text-3xl font-bold text-amber-300">0</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex items-center justify-center relative py-6">
+            <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+              <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-emerald-500/25 via-amber-400/20 to-cyan-400/20 blur-3xl glow-orb"></div>
+
+              <div class="orbit-chip absolute top-4 left-2 sm:left-4 glass-card px-3 py-1.5 rounded-xl border border-amber-400/30 flex items-center gap-2 text-xs font-semibold text-amber-300 z-20">
+                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                <span>Aniq Javon Ko'rsatkichi</span>
+              </div>
+
+              <div class="orbit-chip absolute bottom-8 right-0 sm:right-2 glass-card px-3 py-1.5 rounded-xl border border-emerald-400/30 flex items-center gap-2 text-xs font-semibold text-emerald-300 z-20" style="animation-delay: 1.5s;">
+                <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+                <span>Oltin • Kumush • Bronza</span>
+              </div>
+
+              <svg class="hero-book-3d w-full h-full drop-shadow-[0_25px_45px_rgba(16,185,129,0.28)]" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="coverGrad" x1="70" y1="60" x2="320" y2="330" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1e293b"/>
+                    <stop offset="50%" stop-color="#0f172a"/>
+                    <stop offset="100%" stop-color="#064e3b"/>
+                  </linearGradient>
+                  <linearGradient id="goldEdge" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fde68a"/>
+                    <stop offset="50%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#34d399"/>
+                  </linearGradient>
+                  <linearGradient id="holoBeam" x1="200" y1="210" x2="200" y2="35" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.45"/>
+                    <stop offset="60%" stop-color="#fbbf24" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="pageGrad" x1="90" y1="280" x2="310" y2="230" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#94a3b8"/>
+                  </linearGradient>
+                </defs>
+
+                <ellipse cx="200" cy="342" rx="135" ry="22" fill="url(#goldEdge)" fill-opacity="0.14"/>
+                <ellipse cx="200" cy="342" rx="110" ry="14" stroke="url(#goldEdge)" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+                <path d="M68 232L208 170L338 232L198 302L68 232Z" fill="#090d16" stroke="#34d399" stroke-opacity="0.5" stroke-width="2"/>
+                <path d="M74 220L208 160L332 220V232L198 295L74 230V220Z" fill="url(#pageGrad)" opacity="0.92"/>
+                <path d="M74 224L198 288L332 224" stroke="#64748b" stroke-width="1" opacity="0.55"/>
+                <path d="M74 228L198 292L332 228" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+                <path d="M66 208L208 144L336 208L198 278L66 208Z" fill="url(#coverGrad)" stroke="url(#goldEdge)" stroke-width="2.5"/>
+                <path d="M66 208L74 230L198 295L198 278L66 208Z" fill="#064e3b" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.5"/>
+
+                <path d="M202 174L248 198L202 222L156 198L202 174Z" stroke="#fbbf24" stroke-width="1.6" fill="#fbbf24" fill-opacity="0.08"/>
+                <circle cx="202" cy="198" r="14" stroke="#34d399" stroke-width="1.6" fill="#0b0f19"/>
+                <circle cx="202" cy="198" r="5" fill="#fbbf24"/>
+
+                <path d="M138 192L115 62H290L262 192L202 220L138 192Z" fill="url(#holoBeam)"/>
+
+                <g opacity="0.92">
+                  <rect x="150" y="78" width="104" height="66" rx="10" fill="#0f172a" fill-opacity="0.82" stroke="url(#goldEdge)" stroke-width="1.5"/>
+                  <line x1="166" y1="96" x2="234" y2="96" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="166" y1="110" x2="220" y2="110" stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+                  <line x1="166" y1="122" x2="205" y2="122" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                  <circle cx="236" cy="122" r="6" fill="#34d399" opacity="0.85"/>
+                </g>
+
+                <circle cx="118" cy="120" r="3" fill="#fbbf24"/>
+                <circle cx="288" cy="108" r="2.5" fill="#34d399"/>
+                <circle cx="268" cy="64" r="3" fill="#38bdf8"/>
+                <circle cx="142" cy="54" r="2" fill="#fde68a"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. SMART DIGITAL CATALOG -->
+    <section id="katalog" class="py-12 sm:py-16 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 text-amber-400 text-xs sm:text-sm font-semibold uppercase tracking-wider mb-2">
+              <i data-lucide="book-marked" class="w-4 h-4"></i>
+              <span>Aqlli Raqamli Katalog</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Kitoblar Katalogi</h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+            <select id="catalogSortSelect" onchange="renderCatalog()" class="px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-amber-400/60">
+              <option value="default">Tartiblash: Standart</option>
+              <option value="available">Avval mavjud kitoblar</option>
+              <option value="title">Nomi bo'yicha (A–Z)</option>
+              <option value="stockDesc">Nusxalar soni (ko'p -> kam)</option>
+            </select>
+
+            <div class="relative w-full sm:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="catalogSearchInput"
+                type="text"
+                placeholder="Nomi, muallif yoki javon..."
+                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400/60 transition-colors"
+              />
+              <button id="clearSearchBtn" onclick="clearCatalogSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" title="Tozalash">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="genreFilters" class="flex flex-wrap items-center gap-2 mb-8"></div>
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+        <div id="catalogEmptyState" class="hidden glass-card rounded-3xl p-10 sm:p-14 text-center max-w-2xl mx-auto border border-white/10">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center mb-5">
+            <i data-lucide="book-x" class="w-8 h-8 text-amber-400"></i>
+          </div>
+          <h3 id="emptyStateTitle" class="font-display text-xl sm:text-2xl font-bold text-white mb-2">Kitob topilmadi</h3>
+          <p id="emptyStateDesc" class="text-slate-400 text-sm sm:text-base mb-6">
+            Qidiruv so‘zini o‘zgartiring yoki Admin Panel orqali yangi kitob qo‘shing.
+          </p>
+          <div id="emptyStateActions" class="flex flex-wrap justify-center gap-3">
+            <button onclick="resetCatalogFilters()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-colors">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Filtrni tozalash</span>
+            </button>
+            <button onclick="openAdminEntry()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 font-bold text-sm hover:opacity-95 transition-opacity">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Admin Panelni ochish</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KITOBXONLAR LIGASI -->
+    <section id="liga" class="py-12 sm:py-16 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <div class="inline-flex items-center gap-2 text-emerald-400 text-xs sm:text-sm font-semibold uppercase tracking-wider mb-2">
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+            <span>Gamifikatsiya va Reyting</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mb-3">Kitobxonlar Ligasi</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            O‘qilgan kitoblar uchun XP to‘plang va Oltin, Kumush hamda Bronza kartalariga ega bo‘ling!
+          </p>
+        </div>
+
+        <div class="mb-10">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i>
+              <span>Oyning eng faol kitobxonlari</span>
+            </h3>
+            <span class="text-xs text-slate-400 hidden sm:inline">Karta ustiga olib boring — 3D effekt</span>
+          </div>
+          <div id="topThreeCards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                <i data-lucide="medal" class="w-5 h-5 text-cyan-400"></i>
+                <span>Umumiy o'quvchilar reytingi</span>
+              </h4>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">XP bo'yicha</span>
+            </div>
+            <div id="otherReadersList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-emerald-400"></i>
+                <span>Eng kitobxon sinflar</span>
+              </h4>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Sinf kubogi</span>
+            </div>
+            <div id="classLeaderboardList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KAYFIYATGA QARAB KITOB TANLASH -->
+    <section id="kayfiyat" class="py-12 sm:py-16 reveal">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-amber-400/20 relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <div class="inline-flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-1.5">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span>Interaktiv Mini-Test</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Kayfiyatga qarab kitob tanlash</h2>
+              </div>
+              <div id="quizProgressBadge" class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-emerald-300 self-start sm:self-auto">
+                1 / 3 savol
+              </div>
+            </div>
+
+            <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden mb-8">
+              <div id="quizProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500 rounded-full" style="width: 33.3%;"></div>
+            </div>
+
+            <div id="quizContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BOOKCROSSING -->
+    <section id="bookcrossing" class="py-12 sm:py-16 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 text-emerald-400 text-xs sm:text-sm font-semibold uppercase tracking-wider mb-2">
+              <i data-lucide="repeat" class="w-4 h-4"></i>
+              <span>Bookcrossing Hamjamiyati</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Kitob almashish burchagi</h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-1">
+              O‘qib bo‘lgan shaxsiy kitoblaringizni sinfdoshlaringiz bilan vaqtincha almashing.
+            </p>
+          </div>
+          <button onclick="openModal('swapModal')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-amber-500 hover:from-emerald-400 hover:to-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all shrink-0 self-start sm:self-auto">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Taklif qo'shish</span>
+          </button>
+        </div>
+
+        <div id="bookcrossingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-slate-950/70 backdrop-blur-md mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400/20 to-emerald-500/20 border border-amber-400/30 flex items-center justify-center">
+            <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <div>
+            <p class="font-display font-bold text-white text-sm sm:text-base">Muhammad al-Xorazmiy maktabi kutubxonasi</p>
+            <p class="text-xs text-slate-400">Bilim va tafakkur maskani</p>
+          </div>
+        </div>
+
+        <div class="text-xs sm:text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/25 px-4 py-2 rounded-xl">
+          Sayt muallifi: Kamolov Shahram
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: BOOK DETAILS, LOCATION, QR & RESERVATION -->
+  <div id="bookModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'bookModal')">
+    <div class="modal-panel glass-card rounded-3xl max-w-3xl w-full p-6 sm:p-8 border border-white/15 my-auto relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal('bookModal')" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="bookModalContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MY BOOKINGS -->
+  <div id="myBookingsModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'myBookingsModal')">
+    <div class="modal-panel glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-emerald-400/25 my-auto relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('myBookingsModal')" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-6">
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">O'quvchi kabineti</span>
+        <h3 class="font-display text-2xl font-bold text-white mt-1">Mening bronlarim va javon manzillari</h3>
+      </div>
+
+      <div class="flex gap-2 mb-5">
+        <input id="myBookingFilterInput" oninput="renderMyBookingsList()" type="text" placeholder="Ism yoki bron kodi (masalan: BR-...) bo'yicha qidiring" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400/60" />
+      </div>
+
+      <div id="myBookingsList" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: BOOKCROSSING ADD OFFER -->
+  <div id="swapModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'swapModal')">
+    <div class="modal-panel glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-emerald-400/25 my-auto relative">
+      <button onclick="closeModal('swapModal')" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1">Kitob almashish taklifi</h3>
+      <p class="text-slate-400 text-xs sm:text-sm mb-5">Almashmoqchi bo‘lgan kitobingiz va aloqa ma’lumotingizni kiriting.</p>
+
+      <form onsubmit="handleAddSwap(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Kitob nomi</label>
+          <input id="swapBookTitle" required type="text" placeholder="Masalan: Atom odatlar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Muallifi</label>
+            <input id="swapBookAuthor" required type="text" placeholder="Jeyms Klir" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Qanday kitobga almashasiz?</label>
+            <input id="swapWantedGenre" required type="text" placeholder="Detektiv yoki Fantastika" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Ism-familiyangiz</label>
+            <input id="swapOwnerName" required type="text" placeholder="Jasur Karimov" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Sinf va Telegram/Tel</label>
+            <input id="swapOwnerContact" required type="text" placeholder="8-A • @jasur_k" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-amber-500 text-slate-950 font-bold text-sm hover:opacity-95 transition-opacity">
+          Taklifni joylashtirish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADMIN LOGIN -->
+  <div id="adminLoginModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleBackdropClick(event, 'adminLoginModal')">
+    <div class="modal-panel glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-amber-400/30 relative">
+      <button onclick="closeModal('adminLoginModal')" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center mb-4">
+        <i data-lucide="shield-check" class="w-6 h-6 text-amber-400"></i>
+      </div>
+      <h3 class="font-display text-2xl font-bold text-white mb-1">Admin Panelga kirish</h3>
+      <p class="text-slate-400 text-xs sm:text-sm mb-5">
+        Kutubxonachi ism-familiyasini va parolini kiriting. (Standart parol: <code class="text-amber-300">xorazmiy2026</code>)
+      </p>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Admin Ism va Familiyasi</label>
+          <input id="adminLoginName" required type="text" placeholder="Masalan: Madina Rustamova" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-400/60" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Parol</label>
+          <input id="adminLoginPassword" required type="password" placeholder="Parolni kiriting" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-400/60" />
+        </div>
+        <p id="adminLoginError" class="hidden text-xs text-rose-400 font-medium">Parol noto‘g‘ri kiritildi!</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 font-bold text-sm hover:opacity-95 transition-opacity">
+          Kirish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ADMIN DASHBOARD -->
+  <div id="adminDashboardModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto" onclick="handleBackdropClick(event, 'adminDashboardModal')">
+    <div class="modal-panel glass-card rounded-3xl max-w-6xl w-full p-5 sm:p-8 border border-amber-400/30 my-auto relative max-h-[94vh] overflow-y-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Kutubxonachi boshqaruvi</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+            Xush kelibsiz, <span id="activeAdminNameDisplay" class="text-emerald-400">Admin</span>
+          </h3>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="logoutAdmin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs sm:text-sm font-semibold transition-colors">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Chiqish</span>
+          </button>
+          <button onclick="closeModal('adminDashboardModal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button data-admin-tab="books" onclick="switchAdminTab('books')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950">
+          Kitoblar va Javonlar
+        </button>
+        <button data-admin-tab="reservations" onclick="switchAdminTab('reservations')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10">
+          Bronlar (<span id="adminBookingCount">0</span>)
+        </button>
+        <button data-admin-tab="leaderboard" onclick="switchAdminTab('leaderboard')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10">
+          Reyting va Rasmlar
+        </button>
+        <button data-admin-tab="settings" onclick="switchAdminTab('settings')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10">
+          Admin sozlamalari
+        </button>
+      </div>
+
+      <div id="adminTabContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: EDIT BOOK -->
+  <div id="editBookModal" class="modal-backdrop fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'editBookModal')">
+    <div class="modal-panel glass-card rounded-3xl max-w-xl w-full p-6 sm:p-7 border border-emerald-400/35 my-auto relative">
+      <button onclick="closeModal('editBookModal')" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="font-display text-xl font-bold text-white mb-4">Kitob ma'lumotlarini tahrirlash</h3>
+      <form id="editBookForm" onsubmit="handleSaveBookEdit(event)" class="space-y-3.5">
+        <input type="hidden" id="editBookId" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Kitob nomi</label>
+          <input id="editBookTitle" required type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Muallifi</label>
+            <input id="editBookAuthor" required type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Janri</label>
+            <select id="editBookGenre" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white">
+              <option value="Badiiy">Badiiy</option>
+              <option value="Ilmiy-fantastika">Ilmiy-fantastika</option>
+              <option value="Darsliklar">Darsliklar</option>
+              <option value="Detektiv">Detektiv</option>
+              <option value="Motivatsiya">Motivatsiya</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Nusxalar soni</label>
+            <input id="editBookStock" required min="0" type="number" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Kutubxonadagi joylashuvi (Javon / Qator)</label>
+            <input id="editBookLocation" required type="text" placeholder="Masalan: 2-javon, 3-qator" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Muqova rasmi havolasi (ixtiyoriy)</label>
+          <input id="editBookCover" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Qisqacha tavsifi</label>
+          <textarea id="editBookDesc" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 font-bold text-sm">
+          Saqlash
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 7: EDIT STUDENT PHOTO & DETAILS -->
+  <div id="editStudentModal" class="modal-backdrop fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'editStudentModal')">
+    <div class="modal-panel glass-card rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-amber-400/35 my-auto relative">
+      <button onclick="closeModal('editStudentModal')" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="font-display text-xl font-bold text-white mb-4">Kitobxon ma'lumotlari va rasmini yangilash</h3>
+      <form onsubmit="handleSaveStudentEdit(event)" class="space-y-3.5">
+        <input type="hidden" id="editStId" />
+        <input type="hidden" id="editStPhotoData" />
+        <div class="flex items-center gap-4">
+          <div id="editStPhotoPreview" class="w-16 h-16 rounded-2xl bg-slate-800 border border-white/15 flex items-center justify-center overflow-hidden shrink-0 text-amber-300 font-bold text-lg"></div>
+          <div class="flex-1 space-y-1.5">
+            <label class="block text-xs font-semibold text-slate-300">Kompyuter/telefondan rasm tanlash</label>
+            <input type="file" accept="image/*" onchange="handlePhotoFileSelect(event, 'editStPhotoData', 'editStPhotoPreview')" class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500/20 file:text-amber-300 file:font-semibold hover:file:bg-amber-500/30" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Rasm havolasi (URL, ixtiyoriy)</label>
+          <input id="editStPhotoUrl" oninput="syncUrlToPhotoField(this.value, 'editStPhotoData', 'editStPhotoPreview')" type="text" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">O‘quvchi F.I.Sh.</label>
+          <input id="editStName" required type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Sinfi</label>
+            <input id="editStGrade" required type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Kitoblar</label>
+            <input id="editStBooks" required min="0" type="number" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">XP ball</label>
+            <input id="editStXp" required min="0" type="number" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 font-bold text-sm">
+          Saqlash
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      BOOKS: 'xorazmiy_lib_books_v3',
+      RESERVATIONS: 'xorazmiy_lib_reservations_v3',
+      STUDENTS: 'xorazmiy_lib_students_v3',
+      SWAPS: 'xorazmiy_lib_swaps_v3',
+      ADMIN_AUTH: 'xorazmiy_lib_admin_auth_v3',
+      SESSION: 'xorazmiy_lib_admin_session_v3'
+    };
+
+    const GENRES = ['Barchasi', 'Badiiy', 'Ilmiy-fantastika', 'Darsliklar', 'Detektiv', 'Motivatsiya'];
+
+    const DEFAULT_BOOKS = [
+      {
+        id: 'bk-1',
+        title: "O'tkan kunlar",
+        author: 'Abdulla Qodiriy',
+        genre: 'Badiiy',
+        stock: 5,
+        location: '1-javon, 1-qator (Mumtoz adabiyot)',
+        description: "O'zbek romanchiligining ilk va eng sara asarlaridan biri. Tarixiy voqealar fonida chin insoniy muhabbat va sadoqat tasvirlangan.",
+        cover: '',
+        reviews: [
+          { author: 'Aziza Karimova', rating: 5, comment: 'Har safar yangi ma’no topaman.' }
+        ]
+      },
+      {
+        id: 'bk-2',
+        title: 'Sariq devni minib',
+        author: 'Xudoyberdi To‘xtaboyev',
+        genre: 'Ilmiy-fantastika',
+        stock: 4,
+        location: '2-javon, 2-qator (Sarguzasht va fantastika)',
+        description: "Hoshimjonning sehrli uzuk topib olgach boshidan kechirgan quvnoq, sarguzasht va kutilmagan burilishlarga boy hikoyalari.",
+        cover: '',
+        reviews: []
+      },
+      {
+        id: 'bk-3',
+        title: 'Alkimyogar',
+        author: 'Paulo Koelyo',
+        genre: 'Motivatsiya',
+        stock: 3,
+        location: '3-javon, 1-qator (Motivatsiya va tafakkur)',
+        description: "O‘z orzusi va taqdiri ortidan yo‘lga chiqqan cho‘pon yigit Santyagoning ichki kashfiyotlari haqidagi falsafiy asar.",
+        cover: '',
+        reviews: []
+      },
+      {
+        id: 'bk-4',
+        title: 'Algoritmlar va Ma’lumotlar Tuzilmasi',
+        author: 'Al-Xorazmiy maktabi to‘plami',
+        genre: 'Darsliklar',
+        stock: 6,
+        location: '4-javon, 1-qator (Informatika va STEM)',
+        description: "Masalalarni samarali yechish, grafiklar, saralash va dinamik dasturlash asoslari tushunarli misollar bilan bayon etilgan.",
+        cover: '',
+        reviews: []
+      },
+      {
+        id: 'bk-5',
+        title: 'Sherlok Xolms sarguzashtlari',
+        author: 'Artur Konan Doyl',
+        genre: 'Detektiv',
+        stock: 2,
+        location: '2-javon, 4-qator (Detektiv)',
+        description: "Mantiq, kuzatuvchanlik va deduksiya kuchi orqali eng chigal jinoyatlarni fosh etuvchi mashhur izquvar hikoyalari.",
+        cover: '',
+        reviews: []
+      }
+    ];
+
+    const DEFAULT_STUDENTS = [
+      { id: 'st-1', name: 'Javohir Abdullayev', grade: '9-A', xp: 1420, booksRead: 11, badge: 'Tahlilchi ustasi', photo: '' },
+      { id: 'st-2', name: 'Madinabonu Toirova', grade: '8-B', xp: 1290, booksRead: 9, badge: 'Tungi o‘quvchi', photo: '' },
+      { id: 'st-3', name: 'Sardorbek Olimov', grade: '10-A', xp: 1150, booksRead: 8, badge: 'Detektiv qiroli', photo: '' },
+      { id: 'st-4', name: 'Nilufar Xasanova', grade: '8-A', xp: 940, booksRead: 7, badge: 'Tezkor kitobxon', photo: '' },
+      { id: 'st-5', name: 'Bekzod Sobirov', grade: '7-B', xp: 780, booksRead: 5, badge: 'Yangi kashfiyotchi', photo: '' }
+    ];
+
+    const DEFAULT_SWAPS = [
+      {
+        id: 'sw-1',
+        bookTitle: 'Dasturlash asoslari (Java)',
+        author: 'Keti Sierra',
+        wantedGenre: 'Ilmiy-fantastika yoki Detektiv',
+        ownerName: 'Temur Malikov',
+        contact: '9-B • @temur_dev'
+      },
+      {
+        id: 'sw-2',
+        bookTitle: 'Kichkina shahzoda',
+        author: 'Antuan de Sent-Ekzyuperi',
+        wantedGenre: 'Badiiy / Motivatsiya',
+        ownerName: 'Zarina Rasulova',
+        contact: '7-A • @zarina_r'
+      }
+    ];
+
+    const DEFAULT_ADMIN_AUTH = {
+      name: 'Kutubxonachi',
+      password: 'xorazmiy2026'
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "Hozir qanday kayfiyatdasiz?",
+        options: [
+          { label: "Sarguzasht va yangi dunyolar istayman", tag: "Ilmiy-fantastika" },
+          { label: "Sirli jumboq va mantiqiy izlanish xohlayman", tag: "Detektiv" },
+          { label: "Ilhom, kuch va maqsad topmoqchiman", tag: "Motivatsiya" },
+          { label: "Chuqur hissiyot va milliy ruhni his qilmoqchiman", tag: "Badiiy" }
+        ]
+      },
+      {
+        q: "O‘qish uchun qancha vaqt ajrata olasiz?",
+        options: [
+          { label: "Kechqurun 30-45 daqiqa maroq bilan", tag: "Detektiv" },
+          { label: "Har kuni muntazam odat qilib", tag: "Motivatsiya" },
+          { label: "Dars va loyihalarga foydali bo‘lsin", tag: "Darsliklar" },
+          { label: "Dam olish kunlari uzoq sho‘ng‘iyman", tag: "Badiiy" }
+        ]
+      },
+      {
+        q: "Kitob sizda qanday taassurot qoldirsin?",
+        options: [
+          { label: "Hayrat va tasavvur uyg‘otsin", tag: "Ilmiy-fantastika" },
+          { label: "Fikrlashga va xulosa chiqarishga undasin", tag: "Motivatsiya" },
+          { label: "Yangi bilim va ko‘nikma bersin", tag: "Darsliklar" },
+          { label: "Qalbga yaqin va esda qolarli bo‘lsin", tag: "Badiiy" }
+        ]
+      }
+    ];
+
+    let state = {
+      books: [],
+      reservations: [],
+      students: [],
+      swaps: [],
+      adminAuth: { ...DEFAULT_ADMIN_AUTH },
+      session: { loggedIn: false, adminName: '' },
+      selectedGenre: 'Barchasi',
+      searchQuery: '',
+      quizStep: 0,
+      quizAnswers: [],
+      adminTab: 'books',
+      newStudentPhoto: ''
+    };
+
+    function loadState() {
+      state.books = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKS)) || structuredClone(DEFAULT_BOOKS);
+      state.reservations = JSON.parse(localStorage.getItem(STORAGE_KEYS.RESERVATIONS)) || [];
+      state.students = JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENTS)) || structuredClone(DEFAULT_STUDENTS);
+      state.swaps = JSON.parse(localStorage.getItem(STORAGE_KEYS.SWAPS)) || structuredClone(DEFAULT_SWAPS);
+      state.adminAuth = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_AUTH)) || { ...DEFAULT_ADMIN_AUTH };
+      state.session = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION)) || { loggedIn: false, adminName: '' };
+      persistAll();
+    }
+
+    function persistAll() {
+      localStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(state.books));
+      localStorage.setItem(STORAGE_KEYS.RESERVATIONS, JSON.stringify(state.reservations));
+      localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(state.students));
+      localStorage.setItem(STORAGE_KEYS.SWAPS, JSON.stringify(state.swaps));
+      localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, JSON.stringify(state.adminAuth));
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const isSuccess = type === 'success';
+      toast.className = `pointer-events-auto glass-card rounded-2xl px-4 py-3 flex items-center gap-3 text-xs sm:text-sm font-medium border ${
+        isSuccess ? 'border-emerald-400/40 text-emerald-200' : 'border-rose-400/40 text-rose-200'
+      }`;
+      toast.innerHTML = `
+        <i data-lucide="${isSuccess ? 'check-circle-2' : 'alert-circle'}" class="w-4 h-4 shrink-0 ${isSuccess ? 'text-emerald-400' : 'text-rose-400'}"></i>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getInitials(name = '') {
+      return name.trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'O‘Q';
+    }
+
+    function renderStudentAvatar(student, sizeClass = 'w-14 h-14') {
+      if (student.photo && student.photo.trim()) {
+        return `<img src="${escapeHtml(student.photo)}" alt="${escapeHtml(student.name)}" class="${sizeClass} rounded-2xl object-cover border border-white/20 shrink-0 bg-slate-800" />`;
+      }
+      return `
+        <div class="${sizeClass} rounded-2xl bg-slate-900/90 border border-white/15 flex items-center justify-center font-display font-bold text-amber-300 shrink-0">
+          ${escapeHtml(getInitials(student.name))}
+        </div>
+      `;
+    }
+
+    function handlePhotoFileSelect(event, hiddenInputId, previewId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        showToast("Rasm hajmi 1.5 MB dan kichik bo‘lgani ma’qul.", 'error');
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        if (hiddenInputId === 'NEW_STUDENT_STATE') {
+          state.newStudentPhoto = dataUrl;
+        } else {
+          const hiddenEl = document.getElementById(hiddenInputId);
+          if (hiddenEl) hiddenEl.value = dataUrl;
+        }
+        const previewEl = document.getElementById(previewId);
+        if (previewEl) {
+          previewEl.innerHTML = `<img src="${dataUrl}" alt="Rasm" class="w-full h-full object-cover" />`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function syncUrlToPhotoField(url, hiddenInputId, previewId) {
+      const cleanUrl = url.trim();
+      if (hiddenInputId === 'NEW_STUDENT_STATE') {
+        state.newStudentPhoto = cleanUrl;
+      } else {
+        const hiddenEl = document.getElementById(hiddenInputId);
+        if (hiddenEl) hiddenEl.value = cleanUrl;
+      }
+      const previewEl = document.getElementById(previewId);
+      if (previewEl) {
+        previewEl.innerHTML = cleanUrl
+          ? `<img src="${escapeHtml(cleanUrl)}" alt="Rasm" class="w-full h-full object-cover" onerror="this.parentElement.textContent='Rasm'" />`
+          : `<i data-lucide="user" class="w-5 h-5 text-slate-400"></i>`;
+        lucide.createIcons();
+      }
+    }
+
+    function getAverageRating(book) {
+      if (!book.reviews || !book.reviews.length) return '5.0';
+      const sum = book.reviews.reduce((acc, r) => acc + Number(r.rating || 5), 0);
+      return (sum / book.reviews.length).toFixed(1);
+    }
+
+    function renderStats() {
+      const totalStock = state.books.reduce((sum, b) => sum + Number(b.stock || 0), 0);
+      const activeBookings = state.reservations.filter(r => r.status === 'Faol').length;
+      document.getElementById('statTotalBooks').textContent = totalStock;
+      document.getElementById('statAvailableBooks').textContent = Math.max(0, totalStock);
+      document.getElementById('statActiveReaders').textContent = state.students.length;
+      document.getElementById('activeBookingCountBadge').textContent = activeBookings;
+      const adminBadge = document.getElementById('adminBookingCount');
+      if (adminBadge) adminBadge.textContent = activeBookings;
+    }
+
+    function renderGenreFilters() {
+      const wrap = document.getElementById('genreFilters');
+      wrap.innerHTML = GENRES.map(genre => {
+        const active = state.selectedGenre === genre;
+        return `
+          <button
+            onclick="selectGenre('${escapeHtml(genre)}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? 'bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20'
+                : 'glass-card text-slate-300 hover:text-white hover:border-amber-400/35'
+            }"
+          >
+            ${escapeHtml(genre)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGenre(genre) {
+      state.selectedGenre = genre;
+      renderGenreFilters();
+      renderCatalog();
+    }
+
+    function clearCatalogSearch() {
+      state.searchQuery = '';
+      document.getElementById('catalogSearchInput').value = '';
+      document.getElementById('heroSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCatalog();
+    }
+
+    function resetCatalogFilters() {
+      state.selectedGenre = 'Barchasi';
+      document.getElementById('catalogSortSelect').value = 'default';
+      clearCatalogSearch();
+      renderGenreFilters();
+      renderCatalog();
+    }
+
+    function focusCatalogFromHero() {
+      const val = document.getElementById('heroSearchInput').value;
+      state.searchQuery = val.trim().toLowerCase();
+      document.getElementById('catalogSearchInput').value = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+      renderCatalog();
+    }
+
+    function getCoverHtml(book, tall = true) {
+      const hClass = tall ? 'h-52' : 'h-40';
+      if (book.cover && book.cover.trim()) {
+        return `
+          <div class="relative ${hClass} w-full rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
+            <img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}" onerror="this.parentElement.outerHTML=renderFallbackCoverHtml('${escapeHtml(book.title)}','${escapeHtml(book.author)}','${hClass}')" class="w-full h-full object-cover" />
+          </div>
+        `;
+      }
+      return renderFallbackCoverHtml(book.title, book.author, hClass);
+    }
+
+    function renderFallbackCoverHtml(title, author, hClass = 'h-52') {
+      return `
+        <div class="book-3d-cover ${hClass} w-full rounded-2xl bg-gradient-to-br from-slate-800 via-slate-900 to-emerald-950 border border-amber-400/25 p-4 pl-6 flex flex-col justify-between overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-widest text-amber-300/80 font-semibold">Xorazmiy</span>
+            <i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div>
+            <p class="font-display font-bold text-white text-base leading-snug line-clamp-2">${escapeHtml(title)}</p>
+            <p class="text-xs text-slate-300/80 mt-1 truncate">${escapeHtml(author)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const empty = document.getElementById('catalogEmptyState');
+      const sortVal = document.getElementById('catalogSortSelect')?.value || 'default';
+      const q = state.searchQuery.trim().toLowerCase();
+
+      let filtered = state.books.filter(book => {
+        const genreMatch = state.selectedGenre === 'Barchasi' || book.genre === state.selectedGenre;
+        const searchMatch = !q ||
+          book.title.toLowerCase().includes(q) ||
+          book.author.toLowerCase().includes(q) ||
+          (book.location || '').toLowerCase().includes(q);
+        return genreMatch && searchMatch;
+      });
+
+      if (sortVal === 'available') {
+        filtered.sort((a, b) => Number(b.stock) - Number(a.stock));
+      } else if (sortVal === 'title') {
+        filtered.sort((a, b) => a.title.localeCompare(b.title, 'uz'));
+      } else if (sortVal === 'stockDesc') {
+        filtered.sort((a, b) => Number(b.stock) - Number(a.stock));
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        document.getElementById('emptyStateTitle').textContent = state.books.length ? "Mos kitob topilmadi" : "Katalog hozircha bo'sh";
+        document.getElementById('emptyStateDesc').textContent = state.books.length
+          ? "Boshqa kalit so‘z yoki janrni sinab ko‘ring."
+          : "Kutubxonaga yangi kitoblar qo‘shish uchun Admin Panelga kiring.";
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(book => {
+        const stock = Number(book.stock || 0);
+        const available = stock > 0;
+        const avg = getAverageRating(book);
+        return `
+          <article class="tilt-card glass-card glass-card-hover rounded-3xl p-4 flex flex-col justify-between" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.14">
+            <div>
+              ${getCoverHtml(book, true)}
+
+              <div class="flex items-center justify-between gap-2 mt-4">
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white/5 text-amber-300 border border-white/10">
+                  ${escapeHtml(book.genre)}
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-400">
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> ${avg}
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-lg text-white mt-2.5 line-clamp-1">${escapeHtml(book.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-400 truncate">${escapeHtml(book.author)}</p>
+
+              <div class="mt-3 px-3 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex items-center gap-2 text-xs text-cyan-200">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+                <span class="truncate font-medium">${escapeHtml(book.location || 'Javon ko‘rsatilmagan')}</span>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${available ? 'badge-available' : 'badge-empty'}">
+                  ${available ? `Mavjud: ${stock} ta` : 'Tugagan / Band'}
+                </span>
+              </div>
+
+              <button
+                onclick="openBookModal('${book.id}')"
+                class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+                  available
+                    ? 'bg-gradient-to-r from-amber-500/20 to-emerald-500/20 hover:from-amber-500 hover:to-emerald-500 text-white hover:text-slate-950 border border-amber-400/35'
+                    : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10'
+                }"
+              >
+                <i data-lucide="bookmark-plus" class="w-4 h-4"></i>
+                <span>${available ? 'Batafsil / Bron qilish' : 'Batafsil va Javon'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      initTilt();
+      lucide.createIcons();
+    }
+
+    function generateQrDataUrl(text) {
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(text);
+        qr.make();
+        return qr.createDataURL(4, 2);
+      } catch {
+        return '';
+      }
+    }
+
+    function openBookModal(bookId) {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+
+      const stock = Number(book.stock || 0);
+      const available = stock > 0;
+      const qrSrc = generateQrDataUrl(`XORAZMIY-LIB|ID:${book.id}|BOOK:${book.title}|LOC:${book.location}`);
+      const reviews = book.reviews || [];
+
+      document.getElementById('bookModalContent').innerHTML = `
+        <div class="grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-5 space-y-4">
+            ${getCoverHtml(book, true)}
+
+            <div class="glass-card rounded-2xl p-3.5 border border-cyan-400/25">
+              <p class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Kutubxonadagi joylashuvi
+              </p>
+              <p class="text-sm font-bold text-white mt-1">${escapeHtml(book.location || 'Javon ko‘rsatilmagan')}</p>
+            </div>
+
+            ${qrSrc ? `
+              <div class="glass-card rounded-2xl p-3.5 flex items-center gap-3.5 border border-white/10">
+                <img src="${qrSrc}" alt="QR kod" class="w-20 h-20 rounded-xl bg-white p-1 shrink-0" />
+                <div>
+                  <p class="text-xs font-bold text-white">Javon QR-kodi</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Kitob manzili va ID ma’lumotini tez tekshirish uchun.</p>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="md:col-span-7 space-y-4 pr-0 sm:pr-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">${escapeHtml(book.genre)}</span>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full ${available ? 'badge-available' : 'badge-empty'}">
+                ${available ? `Mavjud: ${stock} ta` : 'Tugagan / Band'}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white">${escapeHtml(book.title)}</h3>
+              <p class="text-sm text-slate-400 mt-0.5">Muallif: <span class="text-slate-200 font-medium">${escapeHtml(book.author)}</span></p>
+            </div>
+
+            <p class="text-sm text-slate-300 leading-relaxed bg-white/5 p-3.5 rounded-2xl border border-white/5">
+              ${escapeHtml(book.description || 'Kitob haqida qisqacha ma’lumot kiritilmagan.')}
+            </p>
+
+            <div class="glass-card rounded-2xl p-4 border border-emerald-400/25">
+              <h4 class="font-display font-bold text-base text-white mb-3 flex items-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-400"></i>
+                <span>Kitobni bron qilish</span>
+              </h4>
+
+              <form onsubmit="handleReserveBook(event, '${book.id}')" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input id="resStudentName" required type="text" placeholder="O'quvchi F.I.Sh." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+                  <input id="resStudentGrade" required type="text" placeholder="Sinfi (masalan: 8-A)" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+                </div>
+                <input id="resStudentContact" required type="text" placeholder="Telefon yoki Telegram (@username)" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-400/60" />
+                <button
+                  type="submit"
+                  ${!available ? 'disabled' : ''}
+                  class="w-full py-2.5 rounded-xl font-bold text-sm transition-all ${
+                    available
+                      ? 'bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20'
+                      : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                  }"
+                >
+                  ${available ? 'Bronni tasdiqlash' : 'Hozir mavjud emas'}
+                </button>
+              </form>
+              <div id="reservationConfirmationBox" class="hidden mt-3"></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 border border-white/10">
+              <h4 class="font-display font-bold text-sm text-white mb-2.5">Kitobxonlar fikri (${reviews.length})</h4>
+              <div class="space-y-2 max-h-32 overflow-y-auto mb-3">
+                ${reviews.length ? reviews.map(r => `
+                  <div class="text-xs bg-white/5 p-2.5 rounded-xl">
+                    <div class="flex justify-between font-semibold text-amber-300">
+                      <span>${escapeHtml(r.author)}</span>
+                      <span>★ ${escapeHtml(String(r.rating))}/5</span>
+                    </div>
+                    <p class="text-slate-300 mt-0.5">${escapeHtml(r.comment)}</p>
+                  </div>
+                `).join('') : `<p class="text-xs text-slate-400">Hali fikr qoldirilmagan. Birinchisi bo‘ling!</p>`}
+              </div>
+              <form onsubmit="handleAddReview(event, '${book.id}')" class="flex flex-col sm:flex-row gap-2">
+                <input id="revAuthor" required type="text" placeholder="Ismingiz" class="sm:w-32 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-white" />
+                <select id="revRating" class="sm:w-20 px-2 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-amber-300">
+                  <option value="5">5 ★</option>
+                  <option value="4">4 ★</option>
+                  <option value="3">3 ★</option>
+                </select>
+                <input id="revComment" required type="text" placeholder="Qisqa fikr..." class="flex-1 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-white" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white">Yuborish</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+
+      openModal('bookModal');
+      lucide.createIcons();
+    }
+
+    function handleReserveBook(e, bookId) {
+      e.preventDefault();
+      const book = state.books.find(b => b.id === bookId);
+      if (!book || Number(book.stock) <= 0) {
+        showToast("Ushbu kitob nusxalari tugagan.", 'error');
+        return;
+      }
+
+      const studentName = document.getElementById('resStudentName').value.trim();
+      const studentGrade = document.getElementById('resStudentGrade').value.trim();
+      const studentContact = document.getElementById('resStudentContact').value.trim();
+      const code = 'BR-' + Math.floor(1000 + Math.random() * 9000);
+      const now = new Date();
+      const due = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+      book.stock = Number(book.stock) - 1;
+
+      const reservation = {
+        id: 'res-' + Date.now(),
+        code,
+        bookId: book.id,
+        bookTitle: book.title,
+        location: book.location || 'Javon ko‘rsatilmagan',
+        studentName,
+        studentGrade,
+        studentContact,
+        createdAt: now.toLocaleDateString('uz-UZ'),
+        returnBy: due.toLocaleDateString('uz-UZ'),
+        status: 'Faol'
+      };
+
+      state.reservations.unshift(reservation);
+      persistAll();
+      renderStats();
+      renderCatalog();
+
+      const box = document.getElementById('reservationConfirmationBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-xs space-y-1.5">
+          <p class="font-bold text-emerald-300 text-sm">Bron rasmiylashtirildi! Kod: ${escapeHtml(code)}</p>
+          <p class="text-white"><span class="text-slate-400">Kitob joylashuvi:</span> <strong class="text-cyan-300">${escapeHtml(reservation.location)}</strong></p>
+          <p class="text-slate-300">Qaytarish muddati: <strong>${escapeHtml(reservation.returnBy)}</strong> (7 kun)</p>
+        </div>
+      `;
+
+      showToast(`"${book.title}" bron qilindi (${reservation.location})`);
+      e.target.reset();
+    }
+
+    function handleAddReview(e, bookId) {
+      e.preventDefault();
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+      book.reviews = book.reviews || [];
+      book.reviews.unshift({
+        author: document.getElementById('revAuthor').value.trim(),
+        rating: Number(document.getElementById('revRating').value),
+        comment: document.getElementById('revComment').value.trim()
+      });
+      persistAll();
+      openBookModal(bookId);
+      renderCatalog();
+      showToast("Fikringiz qo‘shildi!");
+    }
+
+    function openMyBookingsModal() {
+      renderMyBookingsList();
+      openModal('myBookingsModal');
+    }
+
+    function renderMyBookingsList() {
+      const q = (document.getElementById('myBookingFilterInput')?.value || '').trim().toLowerCase();
+      const list = document.getElementById('myBookingsList');
+      const items = state.reservations.filter(r =>
+        !q || r.studentName.toLowerCase().includes(q) || r.code.toLowerCase().includes(q) || r.bookTitle.toLowerCase().includes(q)
+      );
+
+      if (!items.length) {
+        list.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">Hozircha bron yozuvlari topilmadi.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(r => `
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">${escapeHtml(r.code)}</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded ${r.status === 'Faol' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'}">${escapeHtml(r.status)}</span>
+            </div>
+            <p class="font-bold text-white text-sm sm:text-base">${escapeHtml(r.bookTitle)}</p>
+            <p class="text-xs text-cyan-300 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Joylashuvi: <strong>${escapeHtml(r.location)}</strong>
+            </p>
+            <p class="text-xs text-slate-400">O‘quvchi: ${escapeHtml(r.studentName)} (${escapeHtml(r.studentGrade)}) • Qaytarish: ${escapeHtml(r.returnBy)}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // LEADERBOARD WITH OLTIN, KUMUSH, BRONZA + STUDENT PHOTO
+    function renderLeaderboard() {
+      const sorted = [...state.students].sort((a, b) => Number(b.xp) - Number(a.xp));
+      const topThree = sorted.slice(0, 3);
+      const rest = sorted.slice(3);
+
+      const tiers = [
+        { cls: 'tier-gold', label: 'OLTIN KARTA', rankColor: 'text-amber-300' },
+        { cls: 'tier-silver', label: 'KUMUSH KARTA', rankColor: 'text-slate-200' },
+        { cls: 'tier-bronze', label: 'BRONZA KARTA', rankColor: 'text-amber-500' }
+      ];
+
+      document.getElementById('topThreeCards').innerHTML = topThree.map((st, idx) => {
+        const tier = tiers[idx] || tiers[2];
+        return `
+          <div class="tilt-card ${tier.cls} rounded-3xl p-6 flex flex-col justify-between" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.18">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[11px] font-extrabold tracking-wider px-2.5 py-1 rounded-lg bg-slate-950/65 text-white">${tier.label}</span>
+                <span class="font-display font-bold text-lg ${tier.rankColor}">#${idx + 1}</span>
+              </div>
+
+              <div class="flex items-center gap-3.5">
+                ${renderStudentAvatar(st, 'w-16 h-16')}
+                <div class="min-w-0">
+                  <h4 class="font-display text-xl font-bold text-white truncate">${escapeHtml(st.name)}</h4>
+                  <p class="text-xs text-slate-300 mt-0.5">${escapeHtml(st.grade)} sinf • ${escapeHtml(st.badge || 'Faol kitobxon')}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-slate-300">Jami XP</p>
+                <p class="font-display text-2xl font-bold text-amber-300">${Number(st.xp)} XP</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] text-slate-300">O‘qilgan kitob</p>
+                <p class="font-display text-lg font-bold text-emerald-300">${Number(st.booksRead)} ta</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('otherReadersList').innerHTML = rest.length
+        ? rest.map((st, i) => `
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/5">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold flex items-center justify-center shrink-0">#${i + 4}</span>
+                ${renderStudentAvatar(st, 'w-10 h-10')}
+                <div class="min-w-0">
+                  <p class="text-sm font-semibold text-white truncate">${escapeHtml(st.name)}</p>
+                  <p class="text-xs text-slate-400">${escapeHtml(st.grade)} sinf • ${Number(st.booksRead)} ta kitob</p>
+                </div>
+              </div>
+              <span class="text-xs sm:text-sm font-bold text-amber-300 shrink-0">${Number(st.xp)} XP</span>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-slate-400">Boshqa ishtirokchilar qo‘shilishini kuting.</p>`;
+
+      const classMap = {};
+      state.students.forEach(st => {
+        const g = st.grade || 'Boshqa';
+        if (!classMap[g]) classMap[g] = { grade: g, xp: 0, books: 0 };
+        classMap[g].xp += Number(st.xp || 0);
+        classMap[g].books += Number(st.booksRead || 0);
+      });
+      const classesSorted = Object.values(classMap).sort((a, b) => b.xp - a.xp);
+
+      document.getElementById('classLeaderboardList').innerHTML = classesSorted.map((c, idx) => `
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl ${idx === 0 ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30' : 'bg-slate-800 text-slate-300'} font-display font-bold text-xs flex items-center justify-center">
+              ${idx + 1}
+            </span>
+            <div>
+              <p class="font-bold text-sm text-white">${escapeHtml(c.grade)} sinf</p>
+              <p class="text-xs text-slate-400">${c.books} ta o‘qilgan kitob</p>
+            </div>
+          </div>
+          <span class="text-sm font-bold text-emerald-300">${c.xp} XP</span>
+        </div>
+      `).join('');
+
+      initTilt();
+      lucide.createIcons();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const badge = document.getElementById('quizProgressBadge');
+      const bar = document.getElementById('quizProgressBar');
+
+      if (state.quizStep < QUIZ_QUESTIONS.length) {
+        const qObj = QUIZ_QUESTIONS[state.quizStep];
+        badge.textContent = `${state.quizStep + 1} / ${QUIZ_QUESTIONS.length} savol`;
+        bar.style.width = `${((state.quizStep + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+
+        container.innerHTML = `
+          <h3 class="font-display text-lg sm:text-xl font-bold text-white mb-5">${escapeHtml(qObj.q)}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${qObj.options.map(opt => `
+              <button
+                onclick="answerQuiz('${escapeHtml(opt.tag)}')"
+                class="text-left p-4 rounded-2xl bg-white/5 hover:bg-amber-500/15 border border-white/10 hover:border-amber-400/45 text-sm text-slate-200 hover:text-white font-medium transition-all"
+              >
+                ${escapeHtml(opt.label)}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        badge.textContent = `Natija tayyor`;
+        bar.style.width = `100%`;
+
+        const counts = {};
+        state.quizAnswers.forEach(t => counts[t] = (counts[t] || 0) + 1);
+        const topGenre = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Badiiy';
+        const match = state.books.find(b => b.genre === topGenre && Number(b.stock) > 0) || state.books[0];
+
+        container.innerHTML = match ? `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border border-emerald-400/35 flex flex-col sm:flex-row gap-5 items-center">
+            <div class="w-full sm:w-40 shrink-0">${getCoverHtml(match, false)}</div>
+            <div class="flex-1 space-y-2 text-center sm:text-left">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">Sizga tavsiya etiladi (${escapeHtml(topGenre)})</span>
+              <h4 class="font-display text-xl font-bold text-white">${escapeHtml(match.title)}</h4>
+              <p class="text-xs text-slate-400">${escapeHtml(match.author)}</p>
+              <p class="text-xs text-cyan-300 flex items-center justify-center sm:justify-start gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Joylashuvi: <strong>${escapeHtml(match.location || 'Javon ko‘rsatilmagan')}</strong>
+              </p>
+              <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-2.5">
+                <button onclick="openBookModal('${match.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 font-bold text-xs">
+                  Kitobni ko‘rish / Bron
+                </button>
+                <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs">
+                  Qayta test ishlash
+                </button>
+              </div>
+            </div>
+          </div>
+        ` : `<p class="text-slate-400 text-sm">Katalogda hozircha kitoblar mavjud emas.</p>`;
+      }
+      lucide.createIcons();
+    }
+
+    function answerQuiz(tag) {
+      state.quizAnswers.push(tag);
+      state.quizStep += 1;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      state.quizStep = 0;
+      state.quizAnswers = [];
+      renderQuiz();
+    }
+
+    function renderBookcrossing() {
+      const grid = document.getElementById('bookcrossingGrid');
+      if (!state.swaps.length) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-sm text-slate-400">Hozircha almashish takliflari yo‘q.</div>`;
+        return;
+      }
+      grid.innerHTML = state.swaps.map(sw => `
+        <div class="glass-card glass-card-hover rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Almashuv</span>
+              <span class="text-xs text-slate-400">${escapeHtml(sw.contact)}</span>
+            </div>
+            <h4 class="font-display font-bold text-lg text-white">${escapeHtml(sw.bookTitle)}</h4>
+            <p class="text-xs text-slate-400">${escapeHtml(sw.author)}</p>
+            <p class="text-xs text-amber-300 mt-3">Istalgan almashuv: <strong>${escapeHtml(sw.wantedGenre)}</strong></p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 text-xs text-slate-300">
+            Taklif qiluvchi: <strong class="text-white">${escapeHtml(sw.ownerName)}</strong>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleAddSwap(e) {
+      e.preventDefault();
+      state.swaps.unshift({
+        id: 'sw-' + Date.now(),
+        bookTitle: document.getElementById('swapBookTitle').value.trim(),
+        author: document.getElementById('swapBookAuthor').value.trim(),
+        wantedGenre: document.getElementById('swapWantedGenre').value.trim(),
+        ownerName: document.getElementById('swapOwnerName').value.trim(),
+        contact: document.getElementById('swapOwnerContact').value.trim()
+      });
+      persistAll();
+      renderBookcrossing();
+      closeModal('swapModal');
+      e.target.reset();
+      showToast("Almashish taklifi qo‘shildi!");
+    }
+
+    // ADMIN SYSTEM
+    function openAdminEntry() {
+      if (state.session.loggedIn) {
+        openAdminDashboard();
+      } else {
+        document.getElementById('adminLoginError').classList.add('hidden');
+        document.getElementById('adminLoginName').value = state.adminAuth.name !== 'Kutubxonachi' ? state.adminAuth.name : '';
+        document.getElementById('adminLoginPassword').value = '';
+        openModal('adminLoginModal');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('adminLoginName').value.trim();
+      const passVal = document.getElementById('adminLoginPassword').value;
+      if (passVal !== state.adminAuth.password) {
+        document.getElementById('adminLoginError').classList.remove('hidden');
+        return;
+      }
+      state.session = { loggedIn: true, adminName: nameVal || state.adminAuth.name };
+      state.adminAuth.name = state.session.adminName;
+      persistAll();
+      closeModal('adminLoginModal');
+      openAdminDashboard();
+      showToast(`Admin sifatida kirdingiz: ${state.session.adminName}`);
+    }
+
+    function logoutAdmin() {
+      state.session = { loggedIn: false, adminName: '' };
+      persistAll();
+      closeModal('adminDashboardModal');
+      showToast("Admin paneldan chiqildi.");
+    }
+
+    function openAdminDashboard() {
+      document.getElementById('activeAdminNameDisplay').textContent = state.session.adminName || state.adminAuth.name;
+      switchAdminTab(state.adminTab || 'books');
+      openModal('adminDashboardModal');
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const active = btn.dataset.adminTab === tab;
+        btn.className = `admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+          active ? 'bg-amber-500 text-slate-950' : 'bg-white/5 text-slate-300 hover:bg-white/10'
+        }`;
+      });
+      renderAdminTabContent();
+    }
+
+    function renderAdminTabContent() {
+      const box = document.getElementById('adminTabContent');
+      if (state.adminTab === 'books') {
+        box.innerHTML = `
+          <div class="grid lg:grid-cols-12 gap-6">
+            <form onsubmit="handleAdminAddBook(event)" class="lg:col-span-5 glass-card rounded-2xl p-5 border border-white/10 space-y-3.5 h-fit">
+              <h4 class="font-display font-bold text-base text-white">Yangi kitob qo'shish</h4>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Kitob nomi</label>
+                <input id="newBookTitle" required type="text" placeholder="Kitob nomi" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Muallifi</label>
+                  <input id="newBookAuthor" required type="text" placeholder="Muallif" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Janri</label>
+                  <select id="newBookGenre" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white">
+                    <option value="Badiiy">Badiiy</option>
+                    <option value="Ilmiy-fantastika">Ilmiy-fantastika</option>
+                    <option value="Darsliklar">Darsliklar</option>
+                    <option value="Detektiv">Detektiv</option>
+                    <option value="Motivatsiya">Motivatsiya</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Kitob soni (nusxa)</label>
+                  <input id="newBookStock" required min="0" value="3" type="number" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Joylashuvi (Javon / Qator)</label>
+                  <input id="newBookLocation" required type="text" placeholder="Masalan: 3-javon, 2-qator" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Muqova rasmi URL (ixtiyoriy)</label>
+                <input id="newBookCover" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Qisqacha tavsifi</label>
+                <textarea id="newBookDesc" rows="2" placeholder="Kitob mazmuni..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 font-bold text-sm">
+                Katalogga qo'shish
+              </button>
+            </form>
+
+            <div class="lg:col-span-7 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-display font-bold text-base text-white">Kitoblar ro‘yxati (${state.books.length})</h4>
+              </div>
+              ${state.books.map(b => `
+                <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-white/10">
+                  <div class="min-w-0">
+                    <p class="font-bold text-white text-sm truncate">${escapeHtml(b.title)} <span class="text-xs font-normal text-slate-400">— ${escapeHtml(b.author)}</span></p>
+                    <p class="text-xs text-cyan-300 mt-0.5"><i data-lucide="map-pin" class="w-3 h-3 inline"></i> ${escapeHtml(b.location || 'Joylashuv kiritilmagan')}</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Janr: ${escapeHtml(b.genre)} • Nusxa: <strong class="text-emerald-300">${Number(b.stock)} ta</strong></p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="adjustBookStock('${b.id}', -1)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">-</button>
+                    <button onclick="adjustBookStock('${b.id}', 1)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">+</button>
+                    <button onclick="openEditBookModal('${b.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold">Tahrir</button>
+                    <button onclick="deleteBook('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold">O‘chir</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'reservations') {
+        box.innerHTML = state.reservations.length ? `
+          <div class="space-y-3">
+            ${state.reservations.map(r => `
+              <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-white/10">
+                <div>
+                  <p class="font-bold text-white text-sm">${escapeHtml(r.bookTitle)} <span class="text-xs text-amber-300">[${escapeHtml(r.code)}]</span></p>
+                  <p class="text-xs text-cyan-300">Javon: ${escapeHtml(r.location)}</p>
+                  <p class="text-xs text-slate-400">O‘quvchi: ${escapeHtml(r.studentName)} (${escapeHtml(r.studentGrade)}) • Aloqa: ${escapeHtml(r.studentContact)}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg ${r.status === 'Faol' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${escapeHtml(r.status)}</span>
+                  ${r.status === 'Faol' ? `
+                    <button onclick="markReturned('${r.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+                      Topshirildi (+1)
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div class="glass-card rounded-2xl p-8 text-center text-sm text-slate-400">Hozircha bronlar yo‘q.</div>`;
+      } else if (state.adminTab === 'leaderboard') {
+        state.newStudentPhoto = '';
+        box.innerHTML = `
+          <div class="grid lg:grid-cols-12 gap-6">
+            <form onsubmit="handleAdminAddStudent(event)" class="lg:col-span-5 glass-card rounded-2xl p-5 border border-white/10 space-y-3 h-fit">
+              <h4 class="font-display font-bold text-base text-white">Kitobxon qo‘shish va rasm biriktirish</h4>
+              <div class="flex items-center gap-3.5">
+                <div id="newStPhotoPreview" class="w-14 h-14 rounded-2xl bg-slate-800 border border-white/15 flex items-center justify-center overflow-hidden shrink-0 text-slate-400">
+                  <i data-lucide="user" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1">
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Fayldan rasm yuklash</label>
+                  <input type="file" accept="image/*" onchange="handlePhotoFileSelect(event, 'NEW_STUDENT_STATE', 'newStPhotoPreview')" class="block w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-amber-500/20 file:text-amber-300 file:font-semibold" />
+                </div>
+              </div>
+              <input id="newStPhotoUrl" oninput="syncUrlToPhotoField(this.value, 'NEW_STUDENT_STATE', 'newStPhotoPreview')" type="text" placeholder="Yoki rasm havolasi (https://...)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-xs text-white" />
+              <input id="newStName" required type="text" placeholder="O‘quvchi F.I.Sh." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+              <div class="grid grid-cols-2 gap-3">
+                <input id="newStGrade" required type="text" placeholder="Sinf (masalan: 8-A)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+                <input id="newStBooks" required type="number" min="0" value="1" placeholder="O‘qilgan kitob" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+              </div>
+              <input id="newStXp" required type="number" min="0" value="150" placeholder="XP ball" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 font-bold text-sm">Saqlash</button>
+            </form>
+            <div class="lg:col-span-7 space-y-2.5">
+              ${state.students.map(st => `
+                <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${renderStudentAvatar(st, 'w-11 h-11')}
+                    <div class="min-w-0">
+                      <p class="font-bold text-sm text-white truncate">${escapeHtml(st.name)} <span class="text-xs text-slate-400">(${escapeHtml(st.grade)})</span></p>
+                      <p class="text-xs text-emerald-300">${Number(st.xp)} XP • ${Number(st.booksRead)} ta kitob</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="adjustStudentXp('${st.id}', 100)" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">+100</button>
+                    <button onclick="openEditStudentModal('${st.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-semibold">Rasm / Tahrir</button>
+                    <button onclick="deleteStudent('${st.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs">O‘chir</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'settings') {
+        box.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-6">
+            <form onsubmit="handleUpdateAdminCreds(event)" class="glass-card rounded-2xl p-5 border border-white/10 space-y-3.5">
+              <h4 class="font-display font-bold text-base text-white">Admin ismi va parolini yangilash</h4>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Admin Ism va Familiyasi</label>
+                <input id="updAdminName" required type="text" value="${escapeHtml(state.adminAuth.name)}" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Yangi parol</label>
+                <input id="updAdminPass" required type="password" value="${escapeHtml(state.adminAuth.password)}" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 text-slate-950 font-bold text-sm">Yangilash</button>
+            </form>
+
+            <div class="glass-card rounded-2xl p-5 border border-white/10 space-y-3">
+              <h4 class="font-display font-bold text-base text-white">Boshlang‘ich ma’lumotlarni tiklash</h4>
+              <p class="text-xs text-slate-400">Agar test ma’lumotlarini standart holatga qaytarmoqchi bo‘lsangiz, quyidagi tugmani bosing.</p>
+              <button onclick="resetDemoData()" class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 font-semibold text-xs">
+                Standart holatga qaytarish
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function handleAdminAddBook(e) {
+      e.preventDefault();
+      state.books.unshift({
+        id: 'bk-' + Date.now(),
+        title: document.getElementById('newBookTitle').value.trim(),
+        author: document.getElementById('newBookAuthor').value.trim(),
+        genre: document.getElementById('newBookGenre').value,
+        stock: Math.max(0, Number(document.getElementById('newBookStock').value || 0)),
+        location: document.getElementById('newBookLocation').value.trim(),
+        cover: document.getElementById('newBookCover').value.trim(),
+        description: document.getElementById('newBookDesc').value.trim(),
+        reviews: []
+      });
+      persistAll();
+      renderStats();
+      renderCatalog();
+      renderAdminTabContent();
+      e.target.reset();
+      showToast("Yangi kitob katalogga qo‘shildi!");
+    }
+
+    function adjustBookStock(id, delta) {
+      const book = state.books.find(b => b.id === id);
+      if (!book) return;
+      book.stock = Math.max(0, Number(book.stock || 0) + delta);
+      persistAll();
+      renderStats();
+      renderCatalog();
+      renderAdminTabContent();
+    }
+
+    function deleteBook(id) {
+      state.books = state.books.filter(b => b.id !== id);
+      persistAll();
+      renderStats();
+      renderCatalog();
+      renderAdminTabContent();
+      showToast("Kitob o‘chirildi.");
+    }
+
+    function openEditBookModal(id) {
+      const b = state.books.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('editBookId').value = b.id;
+      document.getElementById('editBookTitle').value = b.title;
+      document.getElementById('editBookAuthor').value = b.author;
+      document.getElementById('editBookGenre').value = b.genre;
+      document.getElementById('editBookStock').value = b.stock;
+      document.getElementById('editBookLocation').value = b.location || '';
+      document.getElementById('editBookCover').value = b.cover || '';
+      document.getElementById('editBookDesc').value = b.description || '';
+      openModal('editBookModal');
+    }
+
+    function handleSaveBookEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editBookId').value;
+      const b = state.books.find(x => x.id === id);
+      if (!b) return;
+      b.title = document.getElementById('editBookTitle').value.trim();
+      b.author = document.getElementById('editBookAuthor').value.trim();
+      b.genre = document.getElementById('editBookGenre').value;
+      b.stock = Math.max(0, Number(document.getElementById('editBookStock').value || 0));
+      b.location = document.getElementById('editBookLocation').value.trim();
+      b.cover = document.getElementById('editBookCover').value.trim();
+      b.description = document.getElementById('editBookDesc').value.trim();
+      persistAll();
+      renderStats();
+      renderCatalog();
+      renderAdminTabContent();
+      closeModal('editBookModal');
+      showToast("Kitob yangilandi!");
+    }
+
+    function markReturned(resId) {
+      const res = state.reservations.find(r => r.id === resId);
+      if (!res || res.status !== 'Faol') return;
+      res.status = 'Topshirildi';
+      const book = state.books.find(b => b.id === res.bookId);
+      if (book) book.stock = Number(book.stock || 0) + 1;
+      persistAll();
+      renderStats();
+      renderCatalog();
+      renderAdminTabContent();
+      showToast(`"${res.bookTitle}" topshirildi, nusxa soni +1 oshdi.`);
+    }
+
+    function handleAdminAddStudent(e) {
+      e.preventDefault();
+      const urlVal = document.getElementById('newStPhotoUrl').value.trim();
+      const photo = state.newStudentPhoto || urlVal || '';
+      state.students.push({
+        id: 'st-' + Date.now(),
+        name: document.getElementById('newStName').value.trim(),
+        grade: document.getElementById('newStGrade').value.trim(),
+        booksRead: Math.max(0, Number(document.getElementById('newStBooks').value || 0)),
+        xp: Math.max(0, Number(document.getElementById('newStXp').value || 0)),
+        badge: 'Faol kitobxon',
+        photo
+      });
+      state.newStudentPhoto = '';
+      persistAll();
+      renderStats();
+      renderLeaderboard();
+      renderAdminTabContent();
+      e.target.reset();
+      showToast("Kitobxon va rasmi saqlandi!");
+    }
+
+    function openEditStudentModal(id) {
+      const st = state.students.find(s => s.id === id);
+      if (!st) return;
+      document.getElementById('editStId').value = st.id;
+      document.getElementById('editStPhotoData').value = st.photo || '';
+      document.getElementById('editStPhotoUrl').value = st.photo && !st.photo.startsWith('data:') ? st.photo : '';
+      document.getElementById('editStName').value = st.name;
+      document.getElementById('editStGrade').value = st.grade;
+      document.getElementById('editStBooks').value = st.booksRead;
+      document.getElementById('editStXp').value = st.xp;
+
+      const prev = document.getElementById('editStPhotoPreview');
+      prev.innerHTML = st.photo
+        ? `<img src="${escapeHtml(st.photo)}" alt="${escapeHtml(st.name)}" class="w-full h-full object-cover" />`
+        : `<span>${escapeHtml(getInitials(st.name))}</span>`;
+
+      openModal('editStudentModal');
+    }
+
+    function handleSaveStudentEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editStId').value;
+      const st = state.students.find(s => s.id === id);
+      if (!st) return;
+      const urlVal = document.getElementById('editStPhotoUrl').value.trim();
+      const dataVal = document.getElementById('editStPhotoData').value.trim();
+
+      st.photo = dataVal || urlVal || st.photo || '';
+      st.name = document.getElementById('editStName').value.trim();
+      st.grade = document.getElementById('editStGrade').value.trim();
+      st.booksRead = Math.max(0, Number(document.getElementById('editStBooks').value || 0));
+      st.xp = Math.max(0, Number(document.getElementById('editStXp').value || 0));
+
+      persistAll();
+      renderLeaderboard();
+      renderAdminTabContent();
+      closeModal('editStudentModal');
+      showToast("Kitobxon ma’lumotlari yangilandi!");
+    }
+
+    function adjustStudentXp(id, delta) {
+      const st = state.students.find(s => s.id === id);
+      if (!st) return;
+      st.xp = Math.max(0, Number(st.xp || 0) + delta);
+      persistAll();
+      renderLeaderboard();
+      renderAdminTabContent();
+    }
+
+    function deleteStudent(id) {
+      state.students = state.students.filter(s => s.id !== id);
+      persistAll();
+      renderStats();
+      renderLeaderboard();
+      renderAdminTabContent();
+    }
+
+    function handleUpdateAdminCreds(e) {
+      e.preventDefault();
+      const newName = document.getElementById('updAdminName').value.trim();
+      const newPass = document.getElementById('updAdminPass').value;
+      state.adminAuth.name = newName;
+      state.adminAuth.password = newPass;
+      state.session.adminName = newName;
+      persistAll();
+      document.getElementById('activeAdminNameDisplay').textContent = newName;
+      showToast("Admin ma’lumotlari saqlandi!");
+    }
+
+    function resetDemoData() {
+      state.books = structuredClone(DEFAULT_BOOKS);
+      state.students = structuredClone(DEFAULT_STUDENTS);
+      state.swaps = structuredClone(DEFAULT_SWAPS);
+      state.reservations = [];
+      persistAll();
+      renderStats();
+      renderCatalog();
+      renderLeaderboard();
+      renderBookcrossing();
+      renderAdminTabContent();
+      showToast("Standart ma’lumotlar tiklandi.");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function handleBackdropClick(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileMenu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function initTilt() {
+      if (window.VanillaTilt) {
+        document.querySelectorAll('.tilt-card').forEach(el => {
+          if (!el.vanillaTilt) VanillaTilt.init(el);
+        });
+      }
+    }
+
+    function initScrollReveal() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderGenreFilters();
+      renderStats();
+      renderCatalog();
+      renderLeaderboard();
+      renderQuiz();
+      renderBookcrossing();
+      initScrollReveal();
+      lucide.createIcons();
+
+      const catInput = document.getElementById('catalogSearchInput');
+      const heroInput = document.getElementById('heroSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      catInput.addEventListener('input', () => {
+        state.searchQuery = catInput.value;
+        heroInput.value = catInput.value;
+        clearBtn.classList.toggle('hidden', !catInput.value.trim());
+        renderCatalog();
+      });
+
+      heroInput.addEventListener('input', () => {
+        state.searchQuery = heroInput.value;
+        catInput.value = heroInput.value;
+        clearBtn.classList.toggle('hidden', !heroInput.value.trim());
+        renderCatalog();
+      });
+    });
+  </script>
+</body>
+</html>
